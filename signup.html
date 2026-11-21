@@ -296,31 +296,30 @@ footer{background:#092b52;padding:1.9rem 1.75rem;display:flex;justify-content:sp
           <div class="slot-name">綜合班 ①</div>
           <div class="slot-time">上午足球＋下午羽球</div>
           <div class="slot-price">$8,250</div>
-          <div class="slot-disc">兩邊皆有優惠 $7,500</div>
+          <div class="slot-disc">優惠身份價 $7,500</div>
         </label>
         <label class="slot-opt combo" data-slot="combo2">
           <input type="radio" name="slot" value="下午班（14:00–17:00）" data-combo="BD_AM_FB_PM">
           <div class="slot-name">綜合班 ②</div>
           <div class="slot-time">上午羽球＋下午足球</div>
           <div class="slot-price">$8,500</div>
-          <div class="slot-disc">兩邊皆有優惠 $7,750</div>
+          <div class="slot-disc">優惠身份價 $7,750</div>
         </label>
         <div class="slot-note">
-          下午班含每日點心與實戰賽。全天班比分開報上午＋下午便宜，也只需繳一次費用。<br>
-          優惠價為適用一種優惠身份後的價格；另填推薦人可再折（全天 $500、半天 $250）。
-          每個時段各限 25 人，額滿改列候補。<br>
-          <b>綜合班</b>是上午一邊、下午另一邊：足球與羽球冬令營同為清華大學體育室主辦、同期同校區，
-          報名表填一份就好，系統會同時幫您報名羽球那半。
+          下午班含每日點心與實戰賽，各時段費用略有不同；全天班為單一完整方案，僅需辦理一次繳費。<br>
+          優惠價為適用一項優惠身份後之價格；另填推薦人可再折抵（全天 $500、半天 $250）。
+          每一時段各限 25 人，額滿後列入候補。<br>
+          <b>綜合班</b>為上午一項、下午一項。足球與羽球冬令營同為清華大學體育室主辦，營期與校區相同；
+          於本表單完成報名後，系統將自動為您報名羽球冬令營的另一半天，並自動套用可適用之優惠。
         </div>
         <div class="combo-box" id="comboBox" style="display:none">
-          <div class="cbh">您選的是綜合班，送出前請先確認這幾件事</div>
+          <div class="cbh">您選擇的是綜合班，送出前請先確認以下事項</div>
           <ul>
-            <li><b>兩個營隊、兩封確認信。</b>這份表單送出後，系統會用同一份資料同時替您報名「清華大學羽球冬令營」的另外半天，您會分別收到足球與羽球各一封報名確認信。</li>
-            <li><b>名額分開計算。</b>佔用足球該時段 1 位、羽球該時段 1 位；任一邊額滿時，那一邊會列入候補並單獨通知。</li>
-            <li><b>費用分開計算、分開通知。</b>足球那半適用本營隊的早鳥、優惠身份與推薦人折扣；<b>羽球營本身沒有早鳥與推薦人優惠</b>，只有優惠身份價。兩邊各自寄繳費通知。</li>
-            <li><b>中午 12:00–14:00</b> 由教練照管，與全天班同一個午休空間，可在下方代訂午餐（五天 $500，由足球端收，不會重複收兩次）。</li>
-            <li><b>場地</b>兩邊都在清大南大校區（南大路 521 號）：足球在室外操場、羽球在學生活動中心 1F，中午由教練帶孩子過去。</li>
-            <li>綜合班限<b>國小三到六年級</b>（依足球營的收案年級）。</li>
+            <li><b>兩個營隊、兩封確認信。</b>本表單送出後，系統將自動以同一份資料為您報名「清華大學羽球冬令營」的另一半天，並自動套用可適用之優惠，您會收到足球與羽球各一封報名確認信。</li>
+            <li><b>費用</b>由兩個營隊分別計算，送出前的確認畫面會逐項列出，繳費通知亦由兩個營隊各自寄送。</li>
+            <li><b>中午 12:00–14:00</b> 由教練照管，與全天班使用同一處午休空間，可於下方代訂午餐（五天 $500，僅收取一次）。</li>
+            <li><b>場地</b>兩項課程皆於清大南大校區（南大路 521 號）進行：足球在室外操場、羽球在學生活動中心 1F，中午由教練帶領孩子前往。</li>
+            <li>綜合班招收對象為<b>國小三至六年級</b>（依足球冬令營之招收年級）。</li>
           </ul>
         </div>
       </div>
@@ -1077,22 +1076,22 @@ form.addEventListener('submit', async (e) => {
       } catch (e) {}
       if (combo && bdErr) {
         // 一半成功、一半失敗。留在原頁把狀態寫在畫面上（alert 關掉就看不到了）
-        alert('足球那半已完成報名，確認信已寄出。\n\n但羽球那半沒有送出：' + bdErr +
-              '\n\n請直接到羽球營報名頁補報另外半天，或來信 stayyoung985@gmail.com，我們幫您處理。');
+        alert('足球部分已完成報名，確認信已寄出。\n\n但羽球部分未能送出：' + bdErr +
+              '\n\n請至羽球冬令營報名頁補報另一半天，或來信 stayyoung985@gmail.com，我們將協助您處理。');
         msgBox.className = 'msg fail';
-        msgBox.innerHTML = '足球那半<b>已完成報名</b>，確認信已寄出。羽球那半沒有送出：' + bdErr +
-          '。請到 <a href="https://nthu-badminton.stayyounglab.com/signup.html" target="_blank" rel="noopener">清大羽球冬令營報名頁</a>' +
+        msgBox.innerHTML = '足球部分<b>已完成報名</b>，確認信已寄出。羽球部分未能送出：' + bdErr +
+          '。請至 <a href="https://nthu-badminton.stayyounglab.com/signup.html" target="_blank" rel="noopener">清大羽球冬令營報名頁</a>' +
           '補報' + (combo === 'FB_AM_BD_PM' ? '下午班' : '上午班') +
-          '，或來信 stayyoung985@gmail.com。<b>請不要重新送出這份表單</b>，足球那半已經報名成功了。';
+          '，或來信 stayyoung985@gmail.com。<b>請勿重新送出本表單</b>，足球部分已報名成功。';
         msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
       let msg;
       if (combo) {
-        msg = '報名成功！\n\n綜合班已同時送出足球與羽球兩邊，您會收到兩封確認信' +
+        msg = '報名成功！\n\n綜合班已同時完成足球與羽球兩項課程的報名，您會收到兩封確認信' +
               '（清華大學足球冬令營、清華大學羽球冬令營），請留意收件匣（含垃圾郵件夾）。';
-        if (result.waitlist) msg += '\n\n※ 足球那半目前名額已滿，已列入候補名單。';
-        if (bd && bd.waitlist) msg += '\n\n※ 羽球那半目前名額已滿，已列入候補名單。';
+        if (result.waitlist) msg += '\n\n※ 足球部分目前名額已滿，已列入候補名單。';
+        if (bd && bd.waitlist) msg += '\n\n※ 羽球部分目前名額已滿，已列入候補名單。';
       } else {
         msg = result.waitlist
           ? '報名成功！\n\n目前名額已滿，您已列入候補名單，有名額釋出時將以 email 通知。\n確認信已寄至您的信箱，請留意收件匣（含垃圾郵件夾）。'
@@ -1189,8 +1188,8 @@ function showPreview(d) {
        sub('原價', f.bd.list.toLocaleString()) +
        (f.bd.hasStatus ? sub('優惠資格（' + esc(d.discount) + '）', '−' + (f.bd.list - f.bd.base).toLocaleString()) : '') +
        sub('羽球小計', money(f.bd.base)) +
-       bigRow('兩邊合計', money(f.transfer + f.bd.base)) +
-       '<div style="font-size:11.5px;color:var(--text-muted);margin-top:.5rem;line-height:1.65">羽球營<b>沒有早鳥與推薦人優惠</b>，那一半只套用優惠身份價。<b>兩個營隊各自寄繳費通知</b>，請分別依兩封通知辦理。</div>')
+       bigRow('合計', money(f.transfer + f.bd.base)) +
+       '<div style="font-size:11.5px;color:var(--text-muted);margin-top:.5rem;line-height:1.65">兩項課程由各自的營隊計價，羽球冬令營<b>未設早鳥與推薦人優惠</b>，該半天僅套用優惠身份價。<b>繳費通知由兩個營隊各自寄送</b>，請分別依通知內容辦理。</div>')
     : ('<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:.35rem">系統試算費用</div>' +
        sub('原價（' + f.slotName + '）', f.list.toLocaleString()) + feeLines +
        bigRow('應轉帳金額', money(f.transfer)));
