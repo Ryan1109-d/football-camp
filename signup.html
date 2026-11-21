@@ -161,6 +161,15 @@ body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei"
 .slot-disc{font-size:11px;color:var(--green);margin-top:1px}
 .slot-note{grid-column:1/-1;font-size:11px;color:var(--text-muted);margin-top:4px;line-height:1.6}
 @media(max-width:620px){.slot-grid{grid-template-columns:1fr}}
+/* 綜合班（上午一邊＋下午另一邊）。送給足球後端的 slot 仍是正常的半天班字串，
+   「哪一半是羽球」另外放在 data-combo，所以後端的時段白名單完全不用動。 */
+.slot-opt.combo{background:linear-gradient(135deg,rgba(21,96,184,.06),rgba(240,147,15,.07))}
+.slot-opt.combo .slot-name{color:var(--green)}
+.combo-box{grid-column:1/-1;background:#f2f6fa;border:.5px solid rgba(21,96,184,.32);border-radius:8px;padding:.9rem 1rem;font-size:11.5px;color:var(--text-body);line-height:1.8}
+.combo-box .cbh{font-size:12.5px;font-weight:700;color:var(--green);margin-bottom:.35rem}
+.combo-box b{color:var(--text-2)}
+.combo-box ul{margin:.3rem 0 0;padding-left:1.15rem}
+.combo-box li{margin-bottom:.15rem}
 .lunch-box{grid-column:1/-1;background:var(--card);border:.5px solid var(--border);border-radius:8px;padding:1rem}
 .lt{font-size:12px;color:var(--text-body);margin-bottom:10px}
 .lopt{display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-bottom:9px}
@@ -282,10 +291,37 @@ footer{background:#092b52;padding:1.9rem 1.75rem;display:flex;justify-content:sp
           <div class="slot-price">$8,500</div>
           <div class="slot-disc">優惠價 $8,000</div>
         </label>
+        <label class="slot-opt combo" data-slot="combo1">
+          <input type="radio" name="slot" value="上午班（09:00–12:00）" data-combo="FB_AM_BD_PM">
+          <div class="slot-name">綜合班 ①</div>
+          <div class="slot-time">上午足球＋下午羽球</div>
+          <div class="slot-price">$8,250</div>
+          <div class="slot-disc">兩邊皆有優惠 $7,500</div>
+        </label>
+        <label class="slot-opt combo" data-slot="combo2">
+          <input type="radio" name="slot" value="下午班（14:00–17:00）" data-combo="BD_AM_FB_PM">
+          <div class="slot-name">綜合班 ②</div>
+          <div class="slot-time">上午羽球＋下午足球</div>
+          <div class="slot-price">$8,500</div>
+          <div class="slot-disc">兩邊皆有優惠 $7,750</div>
+        </label>
         <div class="slot-note">
           下午班含每日點心與實戰賽。全天班比分開報上午＋下午便宜，也只需繳一次費用。<br>
           優惠價為適用一種優惠身份後的價格；另填推薦人可再折（全天 $500、半天 $250）。
-          每個時段各限 25 人，額滿改列候補。
+          每個時段各限 25 人，額滿改列候補。<br>
+          <b>綜合班</b>是上午一邊、下午另一邊：足球與羽球冬令營同為清華大學體育室主辦、同期同校區，
+          報名表填一份就好，系統會同時幫您報名羽球那半。
+        </div>
+        <div class="combo-box" id="comboBox" style="display:none">
+          <div class="cbh">您選的是綜合班，送出前請先確認這幾件事</div>
+          <ul>
+            <li><b>兩個營隊、兩封確認信。</b>這份表單送出後，系統會用同一份資料同時替您報名「清華大學羽球冬令營」的另外半天，您會分別收到足球與羽球各一封報名確認信。</li>
+            <li><b>名額分開計算。</b>佔用足球該時段 1 位、羽球該時段 1 位；任一邊額滿時，那一邊會列入候補並單獨通知。</li>
+            <li><b>費用分開計算、分開通知。</b>足球那半適用本營隊的早鳥、優惠身份與推薦人折扣；<b>羽球營本身沒有早鳥與推薦人優惠</b>，只有優惠身份價。兩邊各自寄繳費通知。</li>
+            <li><b>中午 12:00–14:00</b> 由教練照管，與全天班同一個午休空間，可在下方代訂午餐（五天 $500，由足球端收，不會重複收兩次）。</li>
+            <li><b>場地</b>兩邊都在清大南大校區（南大路 521 號）：足球在室外操場、羽球在學生活動中心 1F，中午由教練帶孩子過去。</li>
+            <li>綜合班限<b>國小三到六年級</b>（依足球營的收案年級）。</li>
+          </ul>
         </div>
       </div>
       </div>
@@ -427,9 +463,11 @@ footer{background:#092b52;padding:1.9rem 1.75rem;display:flex;justify-content:sp
           <label class="vh" for="gm5">團報學員 5 姓名</label><input type="text" class="gb-input" id="gm5" placeholder="學員 5 姓名">
         </div>
       </div>
-      <!-- 半天班不提供代訂午餐 → 選半天時整塊隱藏（後端也會把午餐固定寫成「不適用（半天）」） -->
+      <!-- 半天班不提供代訂午餐 → 選半天時整塊隱藏（後端也會把午餐固定寫成「不適用（半天）」）
+           綜合班例外：孩子整天都在校區、中午由教練照管，所以一樣看得到午餐選項
+           （後端的 isCombo_() 會放行這一筆的午餐值）。 -->
       <div class="lunch-box" id="lunchBox" style="display:none">
-        <div class="lt">午餐安排 <span class="req" style="color:var(--red)">*</span>　<span style="color:var(--text-faint)">（僅全天班）</span></div>
+        <div class="lt">午餐安排 <span class="req" style="color:var(--red)">*</span>　<span style="color:var(--text-faint)">（全天班／綜合班）</span></div>
         <label class="lopt">
           <input type="radio" name="lunch" value="代訂午餐">
           <div>
@@ -536,6 +574,71 @@ footer{background:#092b52;padding:1.9rem 1.75rem;display:flex;justify-content:sp
 // ====== 後端設定 ======
 // TODO: 部署 Google Apps Script 後，把 Web App URL 貼到這裡
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbysnL15vEWDnkWhnviaGPQI47YyXOsVarPdfUJFt2ZWSDW2aIrUdI4nZJCgVwlBKp2b/exec';
+// 綜合班用：羽球營的 Apps Script 端點。
+// ⚠️ 必須與 summarcamp/signup.html 的 GAS_URL 一致，羽球那邊重新部署就要同步換這一行。
+//    足球站的 CSP 已經允許 connect-src https://script.google.com，所以不需要再改 CSP。
+const BD_GAS_URL = 'https://script.google.com/macros/s/AKfycbwu-bdlAPH7R-l_CgYcjIURBYKt6ffTO5TSUf17CoEH775V9Tj238-mBfVmWQPS540/exec';
+
+/* 把足球報名表的內容轉成羽球報名表的格式。
+   目標：羽球端收到的，要和家長自己跑去羽球站報名半天班「完全一樣」—— 一樣寫進羽球的 Sheet、
+   一樣寄羽球自己的確認信、一樣算羽球自己的名額與價格。所以這裡只做欄位對應，不做任何加工。
+   兩邊欄位的差異（下面每一項都標了原因）：
+     session       羽球的梯次字串不同，必須逐字等於 summarcamp 的 CONFIG.SESSION_NAME
+     grade         足球是下拉（小四），羽球是自由輸入（國小四年級）
+     classPref     羽球才有的選填欄位，足球表單沒這一題 → 送空值，交由教練評估
+     phone         羽球「聯絡電話」必填，足球表單沒有這一欄 → 用繳款人電話
+     payerRelation 羽球的選填欄位 → 送空值
+     discount      兩邊的選項字串不同，見 BD_DISCOUNT
+     lunch         午餐一律由足球端代訂，羽球那半固定「不適用（半天）」，不會重複收 $500
+     referrer      羽球營沒有推薦人優惠，所以不送
+   contact_pref_2 是蜜罐欄位，必須送空字串，否則羽球後端會把這筆當機器人默默丟掉。 */
+const BD_SESSION = '2027冬令營 1/25–1/29';
+const BD_GRADE = { '小三': '國小三年級', '小四': '國小四年級', '小五': '國小五年級', '小六': '國小六年級' };
+const BD_DISCOUNT = { '一般報名': '一般報名', '團報': '團報（5 人以上）',
+                      '清大教職員': '清大教職員工', '特約企業員工': '特約企業員工' };
+function buildBadmintonPayload(d, combo) {
+  return {
+    session: BD_SESSION,
+    slot: combo === 'FB_AM_BD_PM' ? '下午班（14:00–17:00）' : '上午班（09:00–12:00）',
+    studentName: d.studentName,
+    gender: d.gender,
+    age: d.age,
+    grade: BD_GRADE[d.grade] || '',
+    classPref: '',
+    phone: d.payerPhone,
+    email: d.email,
+    emgName: d.emgName,
+    emgPhone: d.emgPhone,
+    payerName: d.payerName,
+    payerPhone: d.payerPhone,
+    payerEmail: d.payerEmail,
+    payerRelation: '',
+    discount: BD_DISCOUNT[d.discount] || '一般報名',
+    partner: d.partner,
+    partnerName: d.partnerName,
+    empId: d.empId,
+    empName: d.empName,
+    empEmail: d.empEmail,
+    partnerDomainOk: d.partnerDomainOk,
+    lunch: '不適用（半天）',
+    notes: (function () {
+      const tag = '【綜合班】' + (combo === 'FB_AM_BD_PM'
+        ? '上午＝清大足球冬令營 上午班（09:00–12:00）'
+        : '下午＝清大足球冬令營 下午班（14:00–17:00）') + '；午餐由足球端代訂';
+      const own = d.notes && d.notes !== '—' ? String(d.notes).split('｜').slice(1).join('｜') : '';
+      return own ? tag + '｜' + own : tag;
+    })(),
+    photoConsent: d.photoConsent,
+    healthStatus: d.healthStatus,
+    healthDetail: d.healthDetail,
+    diet: d.diet,
+    medicalConsent: d.medicalConsent,
+    guardianConsent: d.guardianConsent,
+    contact_pref_2: '',
+    groupMembers: d.groupMembers,
+    submittedAt: new Date().toISOString()
+  };
+}
 const form = document.getElementById('signupForm');
 
 // ── 報名總開關 ──
@@ -595,12 +698,19 @@ sameAsEmg.addEventListener('change', () => {
     document.getElementById('payerEmail').value = document.getElementById('email').value;
   });
 });
-// ── 時段選擇：只有全天班才顯示午餐區塊 ──
-// 半天班沒有代訂午餐，選到半天就把午餐還原成「自帶餐食」並收起葷素，
+// ── 時段選擇：全天班與綜合班才顯示午餐區塊 ──
+// 純半天班沒有代訂午餐，選到半天就把午餐還原成「自帶餐食」並收起葷素，
 // 避免家長先選了代訂、再改成半天，結果還是送出代訂。
+// 綜合班雖然在足球端只佔半天，但孩子整天都在校區（中午由教練照管），所以可以代訂。
+function currentCombo() {
+  const r = document.querySelector('input[name="slot"]:checked');
+  return r ? (r.dataset.combo || '') : '';
+}
 function syncSlot() {
   const picked = document.querySelector('input[name="slot"]:checked');
-  const isFull = !!picked && picked.closest('.slot-opt').dataset.slot === 'full';
+  const combo = currentCombo();
+  const isFull = (!!picked && picked.closest('.slot-opt').dataset.slot === 'full') || !!combo;
+  document.getElementById('comboBox').style.display = combo ? 'block' : 'none';
   document.getElementById('lunchBox').style.display = isFull ? 'block' : 'none';
   if (!isFull) {
     document.querySelectorAll('input[name="lunch"]').forEach(x => { x.checked = (x.value === '自帶餐食'); });
@@ -743,11 +853,13 @@ form.addEventListener('submit', async (e) => {
   if (!slotChecked) {
     document.querySelectorAll('.slot-opt').forEach(el => el.classList.add('err'));
     document.getElementById('slotGrid').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    msgBox.textContent = '請選擇報名時段（上午班／下午班／全天班）。';
+    msgBox.textContent = '請選擇報名時段（上午班／下午班／全天班／綜合班）。';
     msgBox.classList.add('fail');
     return;
   }
-  const isFullDay = slotChecked.closest('.slot-opt').dataset.slot === 'full';
+  const combo = slotChecked.dataset.combo || '';
+  // 綜合班＝整天都在校區，午餐比照全天班開放（後端 isCombo_() 也會放行）
+  const isFullDay = slotChecked.closest('.slot-opt').dataset.slot === 'full' || !!combo;
   // 健康狀況必選
   const hs = document.querySelector('input[name="healthStatus"]:checked');
   if (!hs) {
@@ -857,9 +969,27 @@ form.addEventListener('submit', async (e) => {
       partnerDomainOk: p ? partnerDomainOk() : true
     };
   })();
+  // 午餐值先算一份：notes 也要帶同一個值。
+  // 為什麼 notes 要重複記一次 —— 足球後端若還沒重貼成支援綜合班的版本，
+  // 午餐欄會被固定寫成「不適用（半天）」，備註這一份就是當下唯一的紀錄，家長的選擇不會遺失。
+  const lunchValue = (function () {
+    if (!isFullDay) return '不適用（半天）';
+    const l = document.querySelector('input[name="lunch"]:checked').value;
+    if (l !== '代訂午餐') return l;
+    const m = document.querySelector('input[name="mealType"]:checked');
+    return '代訂午餐（' + (m ? m.value : '') + '）';
+  })();
+  const comboNote = (function () {
+    if (!combo) return '';
+    const other = combo === 'FB_AM_BD_PM'
+      ? '下午＝清大羽球冬令營 下午班（14:00–17:00）'
+      : '上午＝清大羽球冬令營 上午班（09:00–12:00）';
+    return '【綜合班】' + other + '；午餐：' + lunchValue;
+  })();
   const data = {
     session: document.getElementById('session').value,
     slot: slotChecked.value,
+    combo: combo,
     studentName: document.getElementById('studentName').value.trim(),
     gender: document.getElementById('gender').value,
     age: document.getElementById('age').value,
@@ -879,18 +1009,18 @@ form.addEventListener('submit', async (e) => {
     empName: pp.empName,
     empEmail: pp.empEmail,
     partnerDomainOk: pp.partnerDomainOk,
-    lunch: (() => {
-      // 半天班不提供代訂午餐（後端也會再固定一次）
-      if (!isFullDay) return '不適用（半天）';
-      const l = document.querySelector('input[name="lunch"]:checked').value;
-      if (l !== '代訂午餐') return l;
-      const m = document.querySelector('input[name="mealType"]:checked');
-      return `代訂午餐（${m ? m.value : ''}）`;
-    })(),
+    lunch: lunchValue,
     diet: (diet.value === '有'
              ? '有：' + document.getElementById('dietDetail').value.trim()
              : '無'),
-    notes: document.getElementById('notes').value.trim() || '—',
+    notes: (() => {
+      const t = document.getElementById('notes').value.trim();
+      if (!comboNote) return t || '—';
+      // 後端 safeCell 會把備註切在 200 字。標記放最前面可以確保【綜合班】不會被切掉，
+      // 這裡再把家長自己寫的那段限長，讓截斷發生在可預期的位置。
+      const room = Math.max(200 - comboNote.length - 1, 0);
+      return t ? comboNote + '｜' + t.slice(0, room) : comboNote;
+    })(),
     photoConsent: document.querySelector('input[name="photoConsent"]:checked').value,
     healthStatus: document.querySelector('input[name="healthStatus"]:checked').value,
     healthDetail: document.getElementById('healthDetail').value.trim() || '—',
@@ -906,7 +1036,9 @@ form.addEventListener('submit', async (e) => {
 
   // ---- 送出 ----
   btn.disabled = true;
-  btn.textContent = '送出中…（約需 5–10 秒，請勿關閉視窗）';
+  btn.textContent = combo
+    ? '送出中…（綜合班要送兩個營隊，約需 10–20 秒，請勿關閉視窗）'
+    : '送出中…（約需 5–10 秒，請勿關閉視窗）';
   try {
     if (GAS_URL === 'YOUR_GAS_WEB_APP_URL_HERE') {
       throw new Error('GAS_URL 尚未設定');
@@ -917,13 +1049,55 @@ form.addEventListener('submit', async (e) => {
     });
     const result = await res.json();
     if (result.status === 'ok') {
+      // ── 綜合班：足球這半已經寫進 Sheet 了，接著用同一份資料送羽球那半 ──
+      // 兩個 Apps Script 是各自獨立的端點，做不成一筆交易。所以順序固定（足球先、羽球後），
+      // 而且羽球失敗時絕對不能顯示成「整體失敗」—— 必須明確告訴家長哪一半成功了，
+      // 否則他會以為要重送，結果足球端多出一筆重複報名。
+      let bd = null, bdErr = '';
+      if (combo) {
+        try {
+          const bdRes = await fetch(BD_GAS_URL, {
+            method: 'POST',
+            body: JSON.stringify(buildBadmintonPayload(data, combo))
+          });
+          bd = await bdRes.json();
+          if (!bd || bd.status !== 'ok') bdErr = (bd && bd.message) || '羽球報名系統沒有回覆成功';
+        } catch (e) { bdErr = '連線羽球報名系統失敗'; }
+      }
       // Meta Pixel：**報名成功才算一筆 Lead**（送出失敗不觸發）。
       // 只送營隊代號與系統試算金額，姓名／電話／信箱一律不送。
       // 放在 alert 之前：alert 會擋住後面的跳轉，正好讓這支請求送得出去。
-      try { fbq('track', 'Lead', { content_name: 'football', value: estimateFee(data).transfer, currency: 'TWD' }); } catch (e) {}
-      const msg = result.waitlist
-        ? '報名成功！\n\n目前名額已滿，您已列入候補名單，有名額釋出時將以 email 通知。\n確認信已寄至您的信箱，請留意收件匣（含垃圾郵件夾）。'
-        : '報名成功！\n\n確認信已寄至您的信箱，請留意收件匣（含垃圾郵件夾）。';
+      try {
+        const fee = estimateFee(data);
+        fbq('track', 'Lead', {
+          content_name: combo ? 'football+nthu-badminton' : 'football',
+          value: fee.transfer + (fee.bd ? fee.bd.base : 0),
+          currency: 'TWD'
+        });
+      } catch (e) {}
+      if (combo && bdErr) {
+        // 一半成功、一半失敗。留在原頁把狀態寫在畫面上（alert 關掉就看不到了）
+        alert('足球那半已完成報名，確認信已寄出。\n\n但羽球那半沒有送出：' + bdErr +
+              '\n\n請直接到羽球營報名頁補報另外半天，或來信 stayyoung985@gmail.com，我們幫您處理。');
+        msgBox.className = 'msg fail';
+        msgBox.innerHTML = '足球那半<b>已完成報名</b>，確認信已寄出。羽球那半沒有送出：' + bdErr +
+          '。請到 <a href="https://nthu-badminton.stayyounglab.com/signup.html" target="_blank" rel="noopener">清大羽球冬令營報名頁</a>' +
+          '補報' + (combo === 'FB_AM_BD_PM' ? '下午班' : '上午班') +
+          '，或來信 stayyoung985@gmail.com。<b>請不要重新送出這份表單</b>，足球那半已經報名成功了。';
+        msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      let msg;
+      if (combo) {
+        msg = '報名成功！\n\n綜合班已同時送出足球與羽球兩邊，您會收到兩封確認信' +
+              '（清華大學足球冬令營、清華大學羽球冬令營），請留意收件匣（含垃圾郵件夾）。';
+        if (result.waitlist) msg += '\n\n※ 足球那半目前名額已滿，已列入候補名單。';
+        if (bd && bd.waitlist) msg += '\n\n※ 羽球那半目前名額已滿，已列入候補名單。';
+      } else {
+        msg = result.waitlist
+          ? '報名成功！\n\n目前名額已滿，您已列入候補名單，有名額釋出時將以 email 通知。\n確認信已寄至您的信箱，請留意收件匣（含垃圾郵件夾）。'
+          : '報名成功！\n\n確認信已寄至您的信箱，請留意收件匣（含垃圾郵件夾）。';
+      }
       alert(msg);
       window.location.href = 'index.html';
       return;
@@ -950,6 +1124,9 @@ const SLOT_PRICE = {
   '下午班（14:00–17:00）': { LIST: 4500, STEP: 250, NAME: '下午班' },
   '全天班（09:00–17:00）': { LIST: 8500, STEP: 500, NAME: '全天班' }
 };
+// 綜合班裡「羽球那半」的價目。必須與 summarcamp/gas-backend.js 的 CONFIG.PRICE 一致。
+// ⚠️ 羽球營沒有早鳥、也沒有推薦人，只有「有優惠資格 / 沒有」兩層，折扣幅度也與足球不同（$500 vs $250）。
+const BD_HALF = { LIST: 4000, DISCOUNT: 3500 };
 function estimateFee(d) {
   const EARLY_END = new Date('2026-11-22T23:59:59+08:00');
   const early = new Date() <= EARLY_END;
@@ -963,8 +1140,20 @@ function estimateFee(d) {
   if (hasStatus) lines.push([early ? '早鳥優惠（11/22 前報名）' : ('優惠身份（' + d.discount + '）'), -STEP]);
   if (hasRef)    lines.push(['推薦人優惠（' + d.referrer + '）', -STEP]);
   const base = LIST - lines.length * STEP;
+  // 綜合班：羽球那半單獨算。羽球營沒有早鳥、沒有推薦人，所以只看有沒有優惠身份。
+  // 身份字串用足球表單的值判斷（兩邊的「清大在校學生」不互通，足球表單本來就沒這個選項）。
+  let bd = null;
+  if (d.combo) {
+    const bdHasStatus = ['團報', '清大教職員', '特約企業員工'].indexOf(d.discount) >= 0;
+    bd = {
+      slotName: d.combo === 'FB_AM_BD_PM' ? '下午班' : '上午班',
+      list: BD_HALF.LIST,
+      base: bdHasStatus ? BD_HALF.DISCOUNT : BD_HALF.LIST,
+      hasStatus: bdHasStatus
+    };
+  }
   return { list: LIST, transfer: base, slotName: p.NAME,
-           meal: d.lunch.indexOf('代訂') >= 0 ? 500 : 0, lines: lines };
+           meal: d.lunch.indexOf('代訂') >= 0 ? 500 : 0, lines: lines, bd: bd };
 }
 
 function showPreview(d) {
@@ -980,6 +1169,31 @@ function showPreview(d) {
   const feeLines = f.lines.map(l =>
     '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted);padding:1px 0">' +
     '<span>' + esc(l[0]) + '</span><span>−' + Math.abs(l[1]).toLocaleString() + '</span></div>').join('');
+
+  // 費用區塊。綜合班要分成「足球那半 / 羽球那半 / 合計」三段，
+  // 不能合成一筆「應轉帳金額」—— 兩個營隊是各自寄繳費通知、各自收款的。
+  const sub = (label, val) =>
+    '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted);padding:1px 0">' +
+    '<span>' + label + '</span><span>' + val + '</span></div>';
+  const bigRow = (label, val) =>
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:.5rem;padding-top:.5rem;border-top:.5px solid rgba(27,90,160,.2)">' +
+    '<span style="font-size:12.5px;color:var(--text-2);font-weight:600">' + label + '</span>' +
+    '<span style="font-size:21px;font-weight:800;color:var(--green)">' + val + '</span></div>';
+  const halfHead = t =>
+    '<div style="font-size:11.5px;font-weight:700;color:var(--text-2);margin-top:.55rem">' + t + '</div>';
+  const feeBlock = f.bd
+    ? ('<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:.1rem">系統試算費用　<b>綜合班：兩個營隊分開計費</b></div>' +
+       halfHead('足球　' + f.slotName) +
+       sub('原價', f.list.toLocaleString()) + feeLines + sub('足球小計', money(f.transfer)) +
+       halfHead('羽球　' + f.bd.slotName) +
+       sub('原價', f.bd.list.toLocaleString()) +
+       (f.bd.hasStatus ? sub('優惠資格（' + esc(d.discount) + '）', '−' + (f.bd.list - f.bd.base).toLocaleString()) : '') +
+       sub('羽球小計', money(f.bd.base)) +
+       bigRow('兩邊合計', money(f.transfer + f.bd.base)) +
+       '<div style="font-size:11.5px;color:var(--text-muted);margin-top:.5rem;line-height:1.65">羽球營<b>沒有早鳥與推薦人優惠</b>，那一半只套用優惠身份價。<b>兩個營隊各自寄繳費通知</b>，請分別依兩封通知辦理。</div>')
+    : ('<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:.35rem">系統試算費用</div>' +
+       sub('原價（' + f.slotName + '）', f.list.toLocaleString()) + feeLines +
+       bigRow('應轉帳金額', money(f.transfer)));
 
   const m = document.createElement('div');
   m.id = 'previewModal';
@@ -998,7 +1212,13 @@ function showPreview(d) {
       row('繳款人', esc(d.payerName)) + row('繳款人電話', esc(d.payerPhone)) + row('繳款人信箱', esc(d.payerEmail)) +
 
       '<div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--green);margin:.9rem 0 .2rem">報名選擇</div>' +
-      row('梯次', esc(d.session)) + row('時段', esc(d.slot)) + row('優惠身份', esc(d.discount)) +
+      row('梯次', esc(d.session)) +
+      row('時段', d.combo
+            ? (d.combo === 'FB_AM_BD_PM'
+                ? '綜合班①　上午足球 09:00–12:00　＋　下午羽球 14:00–17:00'
+                : '綜合班②　上午羽球 09:00–12:00　＋　下午足球 14:00–17:00')
+            : esc(d.slot)) +
+      row('優惠身份', esc(d.discount)) +
       (d.partner !== '—' ? row('特約公司', esc(d.partnerName)) : '') +
       (d.empEmail !== '—' ? row('公司信箱', esc(d.empEmail) + (d.partnerDomainOk ? '' : '　⚠️ 網域不符')) : '') +
       (d.empName !== '—' ? row('員工姓名', esc(d.empName)) : '') +
@@ -1012,12 +1232,7 @@ function showPreview(d) {
       (d.notes && d.notes !== '—' ? row('備註', esc(d.notes)) : '') +
 
       '<div style="margin-top:1.1rem;background:rgba(27,90,160,.05);border:.5px solid rgba(27,90,160,.28);border-radius:10px;padding:.9rem 1rem">' +
-        '<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:.35rem">系統試算費用</div>' +
-        '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-muted);padding:1px 0"><span>原價（' + f.slotName + '）</span><span>' + f.list.toLocaleString() + '</span></div>' +
-        feeLines +
-        '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:.5rem;padding-top:.5rem;border-top:.5px solid rgba(27,90,160,.2)">' +
-          '<span style="font-size:12.5px;color:var(--text-2);font-weight:600">應轉帳金額</span>' +
-          '<span style="font-size:21px;font-weight:800;color:var(--green)">' + money(f.transfer) + '</span></div>' +
+        feeBlock +
         (f.meal ? '<div style="font-size:11.5px;color:var(--text-muted);margin-top:.5rem;line-height:1.65">另有代訂午餐 NT$ 500（五天）。<b>不含在上方轉帳金額內</b>，請於開課第一天直接交給教練。</div>' : '') +
         '<div style="font-size:11.5px;color:var(--text-muted);margin-top:.5rem;line-height:1.65">這是系統依您填寫的內容自動試算的結果，<b>實際金額以繳費通知為準</b>。如有需要確認的地方，我們會主動與您聯繫。確定開班前不會收取任何費用。</div>' +
       '</div>' +

@@ -140,6 +140,18 @@ function isHalfDay_(slot) {
   return s === SLOT_AM || s === SLOT_PM;
 }
 
+// ── 綜合班（2026-11-21 新增）────────────────────────────────────────
+// 綜合班＝上午一邊、下午另一邊（另一半是清大羽球冬令營）。
+// 在「這一張 Sheet」上，綜合班就是一筆正常的半天班報名 —— 時段、名額、計價全部照半天班走，
+// 所以時段白名單、countSlots_、priceForSlot_ 都不必動，備註欄會標上【綜合班】。
+// 唯一的差別：孩子整天都在校區（中午由教練照管、與全天班同一個午休空間），
+// 所以半天班「不提供代訂午餐」這條規則對綜合班要放行，否則家長勾了代訂會被清掉。
+// 值必須與 signup.html 時段卡的 data-combo 逐字相同。
+const VALID_COMBOS = ['FB_AM_BD_PM', 'BD_AM_FB_PM'];
+function isCombo_(combo) {
+  return VALID_COMBOS.indexOf(String(combo || '').trim()) >= 0;
+}
+
 /**
  * 計算各時段目前的「正取」佔用數（只算同一梯次）。
  *
@@ -517,8 +529,12 @@ function doPost(e) {
       // 推薦人為選填。空值一律寫「—」，calcAmount 以此判定不適用推薦優惠。
       referrer:     safeCell(data.referrer, 20) || '—',
       // 半天班不提供代訂午餐。前端已經隱藏選項，這裡再固定一次，
-      // 直接打 API 的人就算送「代訂午餐」也不會被收 500 元（calcAmount 看的是這一格）
-      lunch:        isHalfDay_(data.slot) ? '不適用（半天）' : safeCell(data.lunch, 30),
+      // 直接打 API 的人就算送「代訂午餐」也不會被收 500 元（calcAmount 看的是這一格）。
+      // 綜合班例外：整天都在校區、中午由教練照管，所以照全天班處理（combo 值也走白名單，
+      // 不能讓人隨便送一個字串就繞過半天班的午餐規則）。
+      lunch:        (isHalfDay_(data.slot) && !isCombo_(data.combo))
+                      ? '不適用（半天）'
+                      : safeCell(data.lunch, 30),
       diet:         safeCell(data.diet, 200) || '無',
       groupMembers: safeCell(data.groupMembers, 200) || '—',
       shirtSize:    safeCell(data.shirtSize, 20),
@@ -698,7 +714,7 @@ function jsonResponse(obj) {
 // 指紋是 SHA-256 的前 8 碼，不可逆 → 不會洩漏 Sheet ID 或 LINE 邀請連結本身。
 // doGet 是公開端點（誰可以存取＝所有人），所以這裡只放不敏感的值。
 // ══════════════════════════════════════════
-const SCRIPT_VERSION = '2026-11-20';
+const SCRIPT_VERSION = '2026-11-21';
 
 /** 取字串的 SHA-256 前 8 碼（16 進位）。空值或仍是佔位字串回 'unset' */
 function fingerprint_(v) {
