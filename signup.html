@@ -319,7 +319,6 @@ footer{background:#092b52;padding:1.9rem 1.75rem;display:flex;justify-content:sp
             <li><b>費用</b>由兩個營隊分別計算，送出前的確認畫面會逐項列出，繳費通知亦由兩個營隊各自寄送。</li>
             <li><b>中午 12:00–14:00</b> 由教練照管，與全天班使用同一處午休空間，可於下方代訂午餐（五天 $500，僅收取一次）。</li>
             <li><b>場地</b>兩項課程皆於清大南大校區（南大路 521 號）進行：足球在室外操場、羽球在學生活動中心 1F，中午由教練帶領孩子前往。</li>
-            <li>綜合班招收對象為<b>國小三至六年級</b>（依足球冬令營之招收年級）。</li>
           </ul>
         </div>
       </div>
@@ -347,6 +346,8 @@ footer{background:#092b52;padding:1.9rem 1.75rem;display:flex;justify-content:sp
         <label for="grade">學員年級 <span class="req">*</span></label>
         <select id="grade" name="grade" required>
           <option value="">請選擇</option>
+          <option value="小一">小學一年級</option>
+          <option value="小二">小學二年級</option>
           <option value="小三">小學三年級</option>
           <option value="小四">小學四年級</option>
           <option value="小五">小學五年級</option>
@@ -592,7 +593,8 @@ const BD_GAS_URL = 'https://script.google.com/macros/s/AKfycbwu-bdlAPH7R-l_CgYcj
      referrer      羽球營沒有推薦人優惠，所以不送
    contact_pref_2 是蜜罐欄位，必須送空字串，否則羽球後端會把這筆當機器人默默丟掉。 */
 const BD_SESSION = '2027冬令營 1/25–1/29';
-const BD_GRADE = { '小三': '國小三年級', '小四': '國小四年級', '小五': '國小五年級', '小六': '國小六年級' };
+const BD_GRADE = { '小一': '國小一年級', '小二': '國小二年級', '小三': '國小三年級',
+                   '小四': '國小四年級', '小五': '國小五年級', '小六': '國小六年級' };
 const BD_DISCOUNT = { '一般報名': '一般報名', '團報': '團報（5 人以上）',
                       '清大教職員': '清大教職員工', '特約企業員工': '特約企業員工' };
 function buildBadmintonPayload(d, combo) {
