@@ -274,36 +274,36 @@ footer{background:#092b52;padding:1.9rem 1.75rem;display:flex;justify-content:sp
           <input type="radio" name="slot" value="上午班（09:00–12:00）">
           <div class="slot-name">上午班</div>
           <div class="slot-time">09:00–12:00 半天</div>
-          <div class="slot-price">$4,250</div>
-          <div class="slot-disc">優惠價 $4,000</div>
+          <div class="slot-price">$3,750</div>
+          <div class="slot-disc">優惠價 $3,500</div>
         </label>
         <label class="slot-opt" data-slot="pm">
           <input type="radio" name="slot" value="下午班（14:00–17:00）">
           <div class="slot-name">下午班</div>
           <div class="slot-time">14:00–17:00 半天</div>
-          <div class="slot-price">$4,500</div>
-          <div class="slot-disc">優惠價 $4,250</div>
+          <div class="slot-price">$4,000</div>
+          <div class="slot-disc">優惠價 $3,750</div>
         </label>
         <label class="slot-opt" data-slot="full">
           <input type="radio" name="slot" value="全天班（09:00–17:00）">
           <div class="slot-name">全天班</div>
           <div class="slot-time">09:00–17:00 含午休</div>
-          <div class="slot-price">$8,500</div>
-          <div class="slot-disc">優惠價 $8,000</div>
+          <div class="slot-price">$7,500</div>
+          <div class="slot-disc">優惠價 $7,000</div>
         </label>
         <label class="slot-opt combo" data-slot="combo1">
           <input type="radio" name="slot" value="上午班（09:00–12:00）" data-combo="FB_AM_BD_PM">
           <div class="slot-name">綜合班 ①</div>
           <div class="slot-time">上午足球＋下午羽球</div>
-          <div class="slot-price">$8,250</div>
-          <div class="slot-disc">優惠身份價 $7,500</div>
+          <div class="slot-price">$7,750</div>
+          <div class="slot-disc">優惠身份價 $7,000</div>
         </label>
         <label class="slot-opt combo" data-slot="combo2">
           <input type="radio" name="slot" value="下午班（14:00–17:00）" data-combo="BD_AM_FB_PM">
           <div class="slot-name">綜合班 ②</div>
           <div class="slot-time">上午羽球＋下午足球</div>
-          <div class="slot-price">$8,500</div>
-          <div class="slot-disc">優惠身份價 $7,750</div>
+          <div class="slot-price">$8,000</div>
+          <div class="slot-disc">優惠身份價 $7,250</div>
         </label>
         <div class="slot-note">
           下午班含每日點心與實戰賽，各時段費用略有不同；全天班為單一完整方案，僅需辦理一次繳費。<br>
@@ -1121,9 +1121,9 @@ let previewConfirmed = false;
 
 // 時段價目表。必須與 gas-backend.js 的 CONFIG.PRICE 逐項一致。
 const SLOT_PRICE = {
-  '上午班（09:00–12:00）': { LIST: 4250, STEP: 250, NAME: '上午班' },
-  '下午班（14:00–17:00）': { LIST: 4500, STEP: 250, NAME: '下午班' },
-  '全天班（09:00–17:00）': { LIST: 8500, STEP: 500, NAME: '全天班' }
+  '上午班（09:00–12:00）': { LIST: 3750, STEP: 250, NAME: '上午班' },
+  '下午班（14:00–17:00）': { LIST: 4000, STEP: 250, NAME: '下午班' },
+  '全天班（09:00–17:00）': { LIST: 7500, STEP: 500, NAME: '全天班' }
 };
 // 綜合班裡「羽球那半」的價目。必須與 summarcamp/gas-backend.js 的 CONFIG.PRICE 一致。
 // ⚠️ 羽球營沒有早鳥、也沒有推薦人，只有「有優惠資格 / 沒有」兩層，折扣幅度也與足球不同（$500 vs $250）。

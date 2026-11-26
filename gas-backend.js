@@ -48,15 +48,17 @@ const CONFIG = {
   // 定價（2026-11-20 起分三種時段）。兩道折扣互相獨立、可以疊加，各減該時段的 STEP：
   //   ① 優惠身份：早鳥 / 團報 / 清大教職員 / 特約企業員工（四擇一，彼此不疊加）
   //   ② 推薦人：報名表填了推薦人姓名
-  //   全天 8500 → 8000 → 7500（各 −500）
-  //   上午 4250 → 4000 → 3750（各 −250）
-  //   下午 4500 → 4250 → 4000（各 −250；下午班含點心與實戰賽，比上午貴 250）
-  // ⚠️ 全天價刻意低於「上午＋下午」合計（8500 < 8750），三個層級都便宜 250，
+  //   全天 7500 → 7000 → 6500（各 −500）
+  //   上午 3750 → 3500 → 3250（各 −250）
+  //   下午 4000 → 3750 → 3500（各 −250；下午班含點心與實戰賽，比上午貴 250）
+  // ⚠️ 全天價刻意低於「上午＋下午」合計（7500 < 7750），三個層級都便宜 250，
   //    不能讓家長分兩筆半天報名反而更便宜。改價時務必維持這個關係。
+  // 📉 2026-11-26 全面調降（Ryan 決定）：原價 8500／4250／4500 → 7500／3750／4000。
+  //    原因是清大廣告約 300 次落地頁瀏覽只有 1 筆報名，比台大貴約 25%。STEP 不變。
   PRICE: {
-    FULL: { BASE: 8500, STEP: 500 },
-    AM:   { BASE: 4250, STEP: 250 },
-    PM:   { BASE: 4500, STEP: 250 }
+    FULL: { BASE: 7500, STEP: 500 },
+    AM:   { BASE: 3750, STEP: 250 },
+    PM:   { BASE: 4000, STEP: 250 }
   },
   // 個資保留期限。報名表上寫「活動結束後六個月內刪除」，這個值就是那個承諾的到期日
   //（營期 1/29 結束 + 6 個月）。purgeOldData() 會拿它當刪除基準。
@@ -741,7 +743,9 @@ function doGet(e) {
     cols: EXPECTED_HEADERS.length,
     sheetFp: fingerprint_(CONFIG.SHEET_ID),
     lineFp: fingerprint_(CONFIG.LINE_GROUP_URL),
-    paymentLocked: paymentIsPlaceholder()
+    paymentLocked: paymentIsPlaceholder(),
+    // 定價是公開資訊（官網上就寫著），放這裡是為了讓「線上跑的是哪一版價格」驗得出來
+    price: CONFIG.PRICE.FULL.BASE + '/' + CONFIG.PRICE.AM.BASE + '/' + CONFIG.PRICE.PM.BASE
   };
   return jsonResponse(out);
 }
@@ -1166,7 +1170,7 @@ ${CONFIG.REPLY_EMAIL}`;
  * 隨時可以安全執行。
  */
 function previewPaymentNotice() {
-  const amt = { listPrice: CONFIG.PRICE.FULL.BASE, base: 7500, mealCash: 500, total: 7500,
+  const amt = { listPrice: CONFIG.PRICE.FULL.BASE, base: 6500, mealCash: 500, total: 6500,
                 hasReferrer: true, referrer: '陳小美（範例）',
                 breakdown: ['早鳥優惠　−NT$ 500', '推薦人優惠（陳小美（範例））　−NT$ 500'],
                 slotLabel: '全天班', label: '已套用優惠' };
