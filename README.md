@@ -32,7 +32,7 @@ https://nthu-football.stayyounglab.com ｜ 隸屬 [Stay Young](https://stayyoung
 | 半天班的午餐 | **不提供代訂**。前端隱藏午餐區塊，後端把午餐欄固定寫成「不適用（半天）」，直接打 API 也不會被收 500 元 |
 | 報名截止 | 2027/1/10（日） |
 | 繳費方式 | **由學校端寄送繳費通知與收款**，不使用本系統的 `sendPaymentNotice()`。`ACCOUNT_NAME` 刻意維持「（測試）」開頭讓防呆永遠成立，避免誤觸把個人帳戶寄給家長 |
-| 聯絡 | stayyoung985@gmail.com ／ 0979-032-572 |
+| 聯絡 | stayyoung985@gmail.com ／ LINE 官方帳號 https://lin.ee/74XmVvJ |
 
 **退費**：開課 15 天前全額｜前 6–14 天 90%｜前 5 天內 70%｜開課後不退。
 
